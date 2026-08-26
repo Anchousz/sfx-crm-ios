@@ -1,0 +1,45 @@
+{
+  "project": {
+    "name": "Реклама банка",
+    "client": "ВТБ",
+    "status": "финальная",
+    "tax": 7,
+    "days": [
+      {
+        "label": "01.03.2026",
+        "note": "Мосфильм, павильон 3, начало 8:00",
+        "lines": [
+          { "name": "Дым-машина Antari Z-3000", "price": 4500, "qty": 2, "unit": "шт" },
+          { "name": "Жидкость для дыма", "price": 1200, "qty": 3.5, "unit": "л" },
+          { "name": "Постановщик SFX", "price": 1000, "qty": 4, "ot": true }
+        ]
+      },
+      {
+        "label": "освоение площадки",
+        "lines": [
+          { "name": "Погрузка оборудования", "price": 800, "qty": 6, "unit": "ч" },
+          { "name": "Километраж", "price": 35, "qty": 240, "unit": "км" }
+        ]
+      },
+      {
+        "label": "03.03.2026",
+        "note": "",
+        "lines": [
+          { "name": "Пиротехника «Водопад» 3 м", "price": 15000, "qty": 1, "unit": "шт" },
+          { "name": "Ассистент пиротехника", "price": 900, "qty": 2.5, "ot": true }
+        ]
+      },
+      {
+        "label": "04.03.2026",
+        "note": "день без позиций — в выгрузку попасть не должен",
+        "lines": []
+      }
+    ]
+  },
+  "company": {
+    "company_name": "SFX Studio",
+    "company_phone": "+7 999 123-45-67",
+    "company_email": "hello@sfx.studio",
+    "company_extra": "ИНН 7701234567 · sfx.studio"
+  }
+}
