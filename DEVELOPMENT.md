@@ -44,7 +44,13 @@ npm run build
 публикации в `vite.config.ts`, константа `PROD_BASE`. Если имя другое,
 поменяйте её же.
 
-В настройках репозитория: **Settings → Pages → Source → GitHub Actions**.
+Перед первым запуском Pages нужно **один раз включить руками**:
+**Settings → Pages → Build and deployment → Source → GitHub Actions**.
+Пока этого не сделано, сборка падает на шаге `configure-pages` с ошибкой
+«Get Pages site failed … Not Found» — сайта Pages у репозитория ещё нет.
+Само собой это не включится: параметр `enablement` у экшена требует
+персонального токена, а не `GITHUB_TOKEN`.
+
 Дальше каждый `push` в `main` собирает и публикует приложение —
 рабочий процесс в `.github/workflows/deploy.yml`.
 
