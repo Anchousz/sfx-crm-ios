@@ -64,6 +64,12 @@ npm run build
 Дальше каждый `push` в `main` собирает и публикует приложение —
 рабочий процесс в `.github/workflows/deploy.yml`.
 
+Публикации идут по одной (`concurrency: pages`), но **уже начатую не отменяем**
+(`cancel-in-progress: false`). При `true` два пуша подряд дают «Canceling since
+a higher priority waiting request for pages exists»: свежий запуск убивает
+предыдущий, и если под нож попадает идущий деплой, на Pages остаётся прошлая
+версия. Лишние запуски в очереди GitHub схлопывает сам — доезжает последний.
+
 Адрес: `https://<логин>.github.io/sfx-crm-ios/`
 
 ---
