@@ -42,6 +42,21 @@ def describe(cell):
     }
 
 
+def is_intended_date_divergence(ref, ios):
+    """Единственное намеренное расхождение с Mac-версией — формат даты.
+
+    Оригинал задаёт свой код DD.MM.YYYY. В Excel DD — день месяца, но
+    просмотрщики на телефонах разбирают ту же строку по шаблонам Unicode,
+    где DD — день года: 1 сентября показывалось как «244». Строчные тоже
+    не годятся, там mm — минуты. Поэтому iOS-версия своего кода не задаёт
+    и получает встроенный формат 14 «краткая дата». Значение при этом
+    обязано совпадать — иначе это уже не расхождение формата, а ошибка.
+    """
+    if ref['fmt'] != 'DD.MM.YYYY' or ios['fmt'] != 'mm-dd-yy':
+        return False
+    return all(ref[k] == ios[k] for k in ref if k != 'fmt')
+
+
 def load(path):
     sheet = openpyxl.load_workbook(path).active
     cells = {}
@@ -82,6 +97,8 @@ def main():
         ref = ref_cells.get(coord)
         ios = ios_cells.get(coord)
         if ref == ios:
+            continue
+        if ref and ios and is_intended_date_divergence(ref, ios):
             continue
         if ref is None:
             problems.append(f'{coord}: лишняя ячейка в iOS — {ios}')
