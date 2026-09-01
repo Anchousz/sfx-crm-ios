@@ -193,7 +193,7 @@ export async function exportEstimate(
     const dateCell = sheet.getCell(firstRow, 1)
     dateCell.value = parsed ? toExcelDate(parsed) : day.label
     dateCell.font = bold
-    if (parsed) dateCell.numFmt = 'DD.MM.YYYY'
+    if (parsed) dateCell.numFmt = 'dd.mm.yyyy'
     if (day.note) {
       const noteCell = sheet.getCell(firstRow, 2)
       noteCell.value = day.note
